@@ -361,23 +361,35 @@ export const useAppStore = create<AppState>()(
             imported.currentPackingItems =
               data.currentPackingItems.length > 0 ? data.currentPackingItems.length : 0
 
-            const existingStoryMap = new Map(current.cityStories.map((s) => [s.id, s]))
-            const mergedStories: CityStory[] = []
+            const storyMap = new Map<string, CityStory>()
             for (const s of current.cityStories) {
-              mergedStories.push(s)
+              storyMap.set(s.id, s)
             }
+            let newlyUnlocked = 0
+            let newStoryUnlocked = 0
             for (const s of data.cityStories) {
-              const existing = existingStoryMap.get(s.id)
+              const existing = storyMap.get(s.id)
               if (existing) {
                 if (!existing.unlocked && s.unlocked) {
-                  existing.unlocked = true
-                  imported.unlockedStories++
+                  storyMap.set(s.id, { ...existing, unlocked: true })
+                  newlyUnlocked++
                 }
               } else {
-                mergedStories.push(s)
-                if (s.unlocked) imported.unlockedStories++
+                storyMap.set(s.id, s)
+                if (s.unlocked) newStoryUnlocked++
               }
             }
+            const mergedStories: CityStory[] = []
+            for (const s of current.cityStories) {
+              const updated = storyMap.get(s.id)
+              if (updated) mergedStories.push(updated)
+            }
+            for (const s of data.cityStories) {
+              if (!current.cityStories.some((cs) => cs.id === s.id)) {
+                mergedStories.push(s)
+              }
+            }
+            imported.unlockedStories = newlyUnlocked + newStoryUnlocked
 
             const existingCardIds = new Set(current.identityCards.map((c) => c.id))
             const mergedCards = [...current.identityCards]

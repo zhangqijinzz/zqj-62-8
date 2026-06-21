@@ -63,7 +63,7 @@ export default function Navbar() {
             })}
           </div>
 
-          <div className="md:hidden flex items-center gap-1 overflow-x-auto max-w-[60%] pb-1">
+          <div className="md:hidden flex items-center gap-1 overflow-x-auto max-w-[65%] pb-1">
             {navItems.map((item) => {
               const isActive = item.path === '/'
                 ? location.pathname === '/'
@@ -72,14 +72,14 @@ export default function Navbar() {
               return (
                 <Link key={item.path} to={item.path} className="flex-shrink-0">
                   <motion.div
-                    className={`flex items-center gap-1 px-2 py-1.5 text-sm font-bold border-2 border-ink-black ${
+                    className={`flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold border-2 border-ink-black ${
                       isActive ? 'bg-neon-orange text-white' : 'bg-white text-ink-black'
                     }`}
                     style={{ boxShadow: '2px 2px 0 #1A1A1A' }}
                     whileTap={{ scale: 0.95 }}
                   >
-                    <Icon size={16} />
-                    <span className="hidden sm:inline">{item.label}</span>
+                    <Icon size={14} />
+                    <span>{item.label}</span>
                   </motion.div>
                 </Link>
               )
