@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Home, Camera, Package, PersonStanding, Puzzle } from 'lucide-react'
+import { Home, Camera, Package, PersonStanding, Puzzle, Database } from 'lucide-react'
 
 const navItems = [
   { path: '/', label: '首页', icon: Home },
@@ -8,6 +8,7 @@ const navItems = [
   { path: '/packing', label: '打包游戏', icon: Package },
   { path: '/parkour', label: '跑酷', icon: PersonStanding },
   { path: '/identity', label: '身份拼图', icon: Puzzle },
+  { path: '/data-management', label: '数据', icon: Database },
 ]
 
 export default function Navbar() {

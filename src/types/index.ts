@@ -88,3 +88,56 @@ export interface UserProfile {
   nickname: string
   avatar: string
 }
+
+export const DATA_FORMAT_VERSION = '1.0.0'
+
+export type ImportMode = 'merge' | 'replace'
+
+export interface ExportDataPayload {
+  profile: UserProfile
+  archives: StreetArchive[]
+  movingRecords: MovingRecord[]
+  currentPackingItems: PackedItem[]
+  cityStories: CityStory[]
+  identityCards: IdentityCard[]
+}
+
+export interface ExportData extends ExportDataPayload {
+  version: string
+  exportedAt: number
+  appId: string
+}
+
+export interface ExportStats {
+  archives: number
+  movingRecords: number
+  currentPackingItems: number
+  unlockedStories: number
+  identityCards: number
+  totalBytes: number
+}
+
+export interface ValidationResult {
+  valid: boolean
+  errors: string[]
+  warnings: string[]
+  stats?: ExportStats
+}
+
+export interface ImportResult {
+  success: boolean
+  errors: string[]
+  warnings: string[]
+  imported?: {
+    archives: number
+    movingRecords: number
+    currentPackingItems: number
+    unlockedStories: number
+    identityCards: number
+  }
+  skipped?: {
+    archives: number
+    movingRecords: number
+    identityCards: number
+  }
+}

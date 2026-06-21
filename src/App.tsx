@@ -10,6 +10,7 @@ import ParkourPage from './pages/ParkourPage'
 import StoriesPage from './pages/StoriesPage'
 import IdentityPage from './pages/IdentityPage'
 import CommunityPage from './pages/CommunityPage'
+import DataManagementPage from './pages/DataManagementPage'
 
 function App() {
   return (
@@ -26,6 +27,7 @@ function App() {
           <Route path="/parkour/stories" element={<StoriesPage />} />
           <Route path="/identity" element={<IdentityPage />} />
           <Route path="/identity/community" element={<CommunityPage />} />
+          <Route path="/data-management" element={<DataManagementPage />} />
         </Routes>
       </AnimatePresence>
     </div>
